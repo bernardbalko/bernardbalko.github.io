@@ -528,7 +528,6 @@
         <span class="skill-tag">Embedded C</span>
         <span class="skill-tag">I2C / ADC</span>
         <span class="skill-tag">PWM</span>
-        <span class="skill-tag">PySerial</span>
         <span class="skill-tag">IMU (MPU6050)</span>
         <span class="skill-tag">Signal Filtering</span>
       </div>
@@ -566,7 +565,6 @@
       <div class="skill-category">Perception & Vision</div>
       <div class="skill-tags">
         <span class="skill-tag">OpenCV</span>
-        <span class="skill-tag">Haar Cascade</span>
         <span class="skill-tag">LiDAR</span>
         <span class="skill-tag">ICP</span>
         <span class="skill-tag">MSAC / RANSAC</span>
@@ -590,6 +588,41 @@
     <div class="project-item project-item-expanded">
       <div>
         <div class="project-num">001</div>
+        <div class="project-name">Touchline — Reinforcement Learning Goalkeeper for 11-a-Side Football</div>
+        <div class="project-desc">Team project (5 people) for NYU's Reinforcement Learning &amp; Optimal Control course: a hierarchical multi-agent system in which a "manager" agent directs learned player agents in Google Research Football. I owned the goalkeeper. The game engine makes the keeper's dives automatically, so my PPO policy controls where he stands, and the reward pays for positioning: &minus;1 for a goal, +0.8 for being in position when a shot starts, with every per-step bonus kept below the cost of one goal. The first version found a loophole and hid inside the net to collect the "between the posts" reward; a limit behind the goal line closed it. A curriculum over shots, through balls and crosses cut goals from crosses from 22% to 13%, and the final keeper concedes fewer shots than the game's built-in keeper (16% vs 19%). A candidate that looked better in drills was rejected after a seed-paired test over 100 full matches.</div>
+        <div class="project-tags">
+          <span class="project-tag">Reinforcement Learning</span>
+          <span class="project-tag">PPO</span>
+          <span class="project-tag">PyTorch</span>
+          <span class="project-tag">Reward Design</span>
+          <span class="project-tag">Multi-Agent RL</span>
+          <span class="project-tag">Curriculum Learning</span>
+          <span class="project-tag">Google Research Football</span>
+          <span class="project-tag">Python</span>
+        </div>
+        <div class="project-gifs">
+          <div class="project-gif-item">
+            <video src="keeper_shot_drill.mp4" poster="keeper_shot_still.jpg" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <div class="project-gif-label">Shot drill — trained keeper</div>
+          </div>
+          <div class="project-gif-item">
+            <video src="keeper_cross_drill.mp4" poster="keeper_cross_still.jpg" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <div class="project-gif-label">Cross drill — trained keeper</div>
+          </div>
+          <div class="project-gif-item">
+            <img src="keeper_training_curve.png" alt="Keeper return per attack during PPO training: rises quickly, then levels off" loading="lazy" style="object-fit:contain;">
+          </div>
+          <div class="project-gif-item">
+            <img src="keeper_results.png" alt="Goals conceded per attack: untrained 69/49/28%, keeper v3 16/7/13%, game's keeper 19/2/6% for shots, through balls and crosses" loading="lazy" style="object-fit:contain;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="project-item project-item-expanded">
+      <div>
+        <div class="project-num">002</div>
         <div class="project-name">Smart Posture Trainer</div>
         <div class="project-desc">A wearable mechatronic system that monitors posture in real time using an MPU6050 IMU and flex sensor mounted on a chest strap. The STM32H503RB microcontroller fuses dual sensor data through a low-pass filter and calibration-based baseline system, triggering haptic (vibration motor) and visual (red LED) feedback only when poor posture is sustained for over one second — eliminating false positives from natural movement.</div>
         <div class="project-tags">
@@ -620,7 +653,7 @@
 
     <div class="project-item project-item-expanded">
       <div>
-        <div class="project-num">002</div>
+        <div class="project-num">003</div>
         <div class="project-name">UR10e 6-DOF Robot Kinematics — MuJoCo Simulation</div>
         <div class="project-desc">Implemented forward and inverse kinematics (position & velocity) from scratch for the Universal Robots UR10e manipulator inside a MuJoCo physics simulation. Derived transformation matrices from DH parameters, solved nonlinear IK using scipy, computed the Jacobian for velocity mapping, and implemented a PD torque controller for stable joint-angle tracking.</div>
         <div class="project-tags">
@@ -650,32 +683,6 @@
             <img src="Part4-ezgif.com-optimize.gif" alt="Part 4 – Inverse Kinematics Velocity" loading="lazy">
             <div class="project-gif-label">Pt 4 — IK Velocity</div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-item project-item-expanded">
-      <div>
-        <div class="project-num">003</div>
-        <div class="project-name">Face-Tracking Pan/Tilt Turret — Computer Vision & Embedded Control</div>
-        <div class="project-desc">A fully integrated mechatronic system that detects a human face in a live camera feed and physically steers a dual-axis pan/tilt servo turret to keep it centered in real time. A Python/OpenCV vision pipeline running on macOS communicates with an STM32 Nucleo microcontroller over 115,200-baud serial, forming a closed feedback loop from pixel space to physical motor movement. A proportional controller scales servo velocity with tracking error, a 15-pixel deadzone eliminates servo jitter, and PWM saturation clamping (1000–2000μs) protects hardware from over-rotation.</div>
-        <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">OpenCV</span>
-          <span class="project-tag">Haar Cascade</span>
-          <span class="project-tag">STM32</span>
-          <span class="project-tag">Embedded C</span>
-          <span class="project-tag">PySerial</span>
-          <span class="project-tag">Proportional Control</span>
-          <span class="project-tag">PWM</span>
-        </div>
-        <div class="project-gifs" style="grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem;">
-          <div class="project-gif-item" style="aspect-ratio: 9/16;">
-            <video src="face_tracker.mp4" loop playsinline controls style="width:100%;height:100%;object-fit:cover;display:block;"></video>
-            <div class="project-gif-label">Live Demo — Face Tracking</div>
-          </div>
-          <div style="background: transparent;"></div>
-          <div style="background: transparent;"></div>
         </div>
       </div>
     </div>
