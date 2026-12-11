@@ -623,6 +623,24 @@
 
     <div class="project-item project-item-expanded">
       <div>
+        <div class="project-num" style="color: var(--accent);">IN PROGRESS · 2027</div>
+        <div class="project-name">Transparent-Object Detection for Robot Navigation — M.S. Project</div>
+        <div class="project-desc">Glass doors, windows and mirrors are some of the hardest obstacles for robots: depth sensors and cameras often see straight through them or see a reflection instead. In my two-semester M.S. project, advised by Prof. Chen Feng at NYU Tandon, I am working on making robots detect them reliably. In Spring 2027 I will build and annotate a transparent-object dataset and benchmark state-of-the-art detection methods on it. In the second semester I will improve the strongest methods, integrate detection with navigation, and test how robust learning-based navigation policies are when transparent obstacles are present.</div>
+        <div class="project-tags">
+          <span class="project-tag">Computer Vision</span>
+          <span class="project-tag">Transparent Objects</span>
+          <span class="project-tag">Dataset Annotation</span>
+          <span class="project-tag">Benchmarking</span>
+          <span class="project-tag">Deep Learning</span>
+          <span class="project-tag">PyTorch</span>
+          <span class="project-tag">RGB-D</span>
+          <span class="project-tag">Robot Navigation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item project-item-expanded">
+      <div>
         <div class="project-num">001</div>
         <div class="project-name">Touchline — Reinforcement Learning Goalkeeper for 11-a-Side Football</div>
         <div class="project-desc">Team project (5 people) for NYU's Reinforcement Learning &amp; Optimal Control course: a hierarchical multi-agent system in which a "manager" agent directs learned player agents in Google Research Football. I owned the goalkeeper. The game engine makes the keeper's dives automatically, so my PPO policy controls where he stands, and the reward pays for positioning: &minus;1 for a goal, +0.8 for being in position when a shot starts, with every per-step bonus kept below the cost of one goal. The first version found a loophole and hid inside the net to collect the "between the posts" reward; a limit behind the goal line closed it. A curriculum over shots, through balls and crosses cut goals from crosses from 22% to 13%, and the final keeper concedes fewer shots than the game's built-in keeper (16% vs 19%). A candidate that looked better in drills was rejected after a seed-paired test over 100 full matches.</div>
