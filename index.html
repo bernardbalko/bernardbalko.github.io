@@ -588,6 +588,42 @@
     <div class="project-item project-item-expanded">
       <div>
         <div class="project-num">001</div>
+        <div class="project-name">Visual Goal-Reaching Module — NYU Visual Navigation Challenge</div>
+        <div class="project-desc">A camera-only robot must find its way through an unseen maze to the spot where four goal photos were taken, and check in there. In a two-person team, I built the "last metre": once the robot is near the goal, it matches the live camera view to the goal photos with SIFT and a ratio test, turns to the goal heading, and drives until the scale matches. Before checking in, three guards must pass: a RANSAC homography with at least 10 inliers against the front goal photo, a parallax check, and a tick limit. If any fails, it hands control back instead of checking in at the wrong spot. In my 20-run test harness the guards kept all 8 correct alignments and blocked all 5 false ones (34–50° off). The team later switched to a floor-grid localization method that made this step unnecessary; that final agent scored 10/10.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">OpenCV</span>
+          <span class="project-tag">SIFT</span>
+          <span class="project-tag">Feature Matching</span>
+          <span class="project-tag">RANSAC</span>
+          <span class="project-tag">Homography</span>
+          <span class="project-tag">Visual Servoing</span>
+          <span class="project-tag">Test Harness</span>
+        </div>
+        <div class="project-gifs" style="grid-template-columns: repeat(2, 1fr); margin-top: 1.5rem;">
+          <div class="project-gif-item" style="aspect-ratio: 64/63;">
+            <video src="lastmetre_goal.mp4" poster="lastmetre_goal_still.jpg" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <div class="project-gif-label">At the goal — lines up, checks in</div>
+          </div>
+          <div class="project-gif-item" style="aspect-ratio: 64/63;">
+            <video src="lastmetre_wrong.mp4" poster="lastmetre_wrong_still.jpg" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+            <div class="project-gif-label">Wrong spot — refuses</div>
+          </div>
+          <div class="project-gif-item">
+            <img src="lastmetre_pipeline.png" alt="Last metre pipeline: match, line up, guards, then check in or hand back" loading="lazy">
+            <div class="project-gif-label">How It Works</div>
+          </div>
+          <div class="project-gif-item">
+            <img src="lastmetre_results.png" alt="Test harness results: 8 of 8 correct alignments kept, 5 of 5 false alignments blocked" loading="lazy">
+            <div class="project-gif-label">Test Results</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item project-item-expanded">
+      <div>
+        <div class="project-num">001</div>
         <div class="project-name">Touchline — Reinforcement Learning Goalkeeper for 11-a-Side Football</div>
         <div class="project-desc">Team project (5 people) for NYU's Reinforcement Learning &amp; Optimal Control course: a hierarchical multi-agent system in which a "manager" agent directs learned player agents in Google Research Football. I owned the goalkeeper. The game engine makes the keeper's dives automatically, so my PPO policy controls where he stands, and the reward pays for positioning: &minus;1 for a goal, +0.8 for being in position when a shot starts, with every per-step bonus kept below the cost of one goal. The first version found a loophole and hid inside the net to collect the "between the posts" reward; a limit behind the goal line closed it. A curriculum over shots, through balls and crosses cut goals from crosses from 22% to 13%, and the final keeper concedes fewer shots than the game's built-in keeper (16% vs 19%). A candidate that looked better in drills was rejected after a seed-paired test over 100 full matches.</div>
         <div class="project-tags">
